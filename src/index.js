@@ -27,9 +27,20 @@ import {
   MAX_ATTEMPTS,
 } from './otp.js';
 
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'no-referrer',
+  'content-security-policy':
+    "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+};
+
+// Anything larger than a notification is not a notification.
+const MAX_BODY_BYTES = 8192;
+
 const COOKIE = 'spend_session';
 const MAX_AGE = 60 * 60 * 24 * 30;
-const SESSION_PAYLOAD = 'spend-session-v1';
+const SESSION_VERSION = 'v2';
 
 export default {
   async fetch(request, env) {
@@ -37,6 +48,11 @@ export default {
     const path = url.pathname;
 
     try {
+      const declared = Number(request.headers.get('content-length') || 0);
+      if (request.method === 'POST' && declared > MAX_BODY_BYTES) {
+        return json({ ok: false, error: 'BODY_TOO_LARGE', limit: MAX_BODY_BYTES }, 413);
+      }
+
       if (path === '/log' && request.method === 'POST') return await handleLog(request, env);
       if (path === '/log') {
         return json(
@@ -181,7 +197,7 @@ async function handleRuleDelete(request, env) {
 // Auth: one shared token, exchanged for an HMAC-signed cookie
 // ---------------------------------------------------------------------------
 
-async function sessionValue(env) {
+async function sign(env, payload) {
   const secret = env.SESSION_SECRET || env.LOG_TOKEN || 'dev-only-secret';
   const key = await crypto.subtle.importKey(
     'raw',
@@ -190,15 +206,45 @@ async function sessionValue(env) {
     false,
     ['sign']
   );
-  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(SESSION_PAYLOAD));
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload));
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+function randomHex(bytes) {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return [...buf].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * A session is a signed payload, not a constant: `v2.<issued>.<nonce>.<mac>`.
+ * The issue time is checked on every request, so a stolen cookie dies after
+ * MAX_AGE whether or not the browser still holds it, and changing the payload
+ * layout or rotating SESSION_SECRET invalidates every existing session.
+ */
+async function issueSession(env) {
+  const payload = `${SESSION_VERSION}.${Date.now().toString(36)}.${randomHex(12)}`;
+  return `${payload}.${await sign(env, payload)}`;
+}
+
+async function sessionValid(env, value) {
+  if (!value) return false;
+  const parts = String(value).split('.');
+  if (parts.length !== 4) return false;
+  const [version, issued, nonce, mac] = parts;
+  if (version !== SESSION_VERSION || !issued || !nonce) return false;
+  if (!constantTimeEqual(mac, await sign(env, `${version}.${issued}.${nonce}`))) return false;
+
+  const issuedAt = parseInt(issued, 36);
+  if (!Number.isFinite(issuedAt)) return false;
+  const age = Date.now() - issuedAt;
+  if (age > MAX_AGE * 1000) return false;
+  if (age < -60 * 1000) return false; // clock sanity: not from the future
+  return true;
+}
+
 async function isAuthed(request, env) {
-  const got = cookieValue(request, COOKIE);
-  if (!got) return false;
-  const want = await sessionValue(env);
-  return constantTimeEqual(got, want);
+  return sessionValid(env, cookieValue(request, COOKIE));
 }
 
 async function handleLoginSend(request, env) {
@@ -261,7 +307,7 @@ async function handleLoginVerify(request, env) {
   }
 
   await store.consumeOtp(env.DB, row.id);
-  return redirect(next, cookie(await sessionValue(env)));
+  return redirect(next, cookie(await issueSession(env)));
 }
 
 function cookie(value) {
@@ -327,14 +373,14 @@ async function readBody(request) {
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS },
   });
 }
 
 function html(body, status = 200) {
   return new Response(body, {
     status,
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS },
   });
 }
 

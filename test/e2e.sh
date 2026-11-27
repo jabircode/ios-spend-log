@@ -104,6 +104,19 @@ echo "login gate:"
 code=$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/")
 [ "$code" = "401" ] && ok "dashboard is closed without a session" || bad "dashboard closed" "http $code"
 
+HDRS=$(curl -sS -D - -o /dev/null "$BASE/login" | tr "[:upper:]" "[:lower:]")
+for h in 'content-security-policy' 'x-frame-options: deny' 'x-content-type-options: nosniff' 'referrer-policy: no-referrer'; do
+  case "$HDRS" in
+    *"$h"*) ok "header: $h" ;;
+    *) bad "header: $h" "missing" ;;
+  esac
+done
+
+head -c 9000 /dev/zero | tr '\0' 'a' > "$TMP/big.txt"
+code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$BASE/log" -H "token: $TOKEN" \
+  --data-urlencode "app=X" --data-urlencode "text@$TMP/big.txt")
+[ "$code" = "413" ] && ok "oversized body rejected (413)" || bad "oversized body rejected" "http $code"
+
 code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$BASE/log" -d "token=$TOKEN" -d "app=DBS" -d "text=Charged S\$1.00 at KOPITIAM")
 [ "$code" = "200" ] && ok "/log needs no session (Shortcut path stays open)" || bad "/log needs no session" "http $code"
 
@@ -139,6 +152,14 @@ if [ -n "$CODE" ]; then
   curl -sS -D "$TMP/headers" -o /dev/null -X POST "$BASE/login/verify" -d "code=$CODE" -d "next=/"
   COOKIE=$(grep -i '^set-cookie:' "$TMP/headers" | sed 's/.*spend_session=\([^;]*\).*/\1/' | tr -d '\r')
   [ -n "$COOKIE" ] && ok "correct code issues a session" || bad "correct code issues a session" "no set-cookie"
+
+  case "$COOKIE" in
+    v2.*.*.*) ok "session is a versioned signed payload" ;;
+    *) bad "session is a versioned signed payload" "cookie=$COOKIE" ;;
+  esac
+
+  HTTP=$(curl -sS -o /dev/null -w '%{http_code}' -H "Cookie: spend_session=v2.zzz.abc.deadbeef" "$BASE/")
+  [ "$HTTP" = "401" ] && ok "a forged session cookie is rejected" || bad "forged cookie rejected" "http $HTTP"
 
   HTTP=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$BASE/login/verify" -d "code=$CODE")
   [ "$HTTP" = "401" ] && ok "code is single-use" || bad "code is single-use" "http $HTTP"
