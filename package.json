@@ -1,0 +1,17 @@
+{
+  "name": "ios-spend-log",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn iOS bank and wallet push notifications into a spending ledger on Cloudflare Workers + D1",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "node test/parser.test.mjs",
+    "e2e": "bash scripts/e2e-run.sh",
+    "deploy": "wrangler deploy",
+    "diagram": "node docs/make-diagram.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

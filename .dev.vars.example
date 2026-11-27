@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+LOG_TOKEN=dev-token
+SESSION_SECRET=dev-secret
+
+# scripts/mock-telegram.mjs stands in for the real Bot API in local runs, so
+# `npm run e2e` never messages a real chat.
+TELEGRAM_BOT_TOKEN=dev-telegram-token
+TELEGRAM_CHAT_ID=123456789
+TELEGRAM_API_BASE=http://127.0.0.1:8788

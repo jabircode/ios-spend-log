@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    name: parser + syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Deterministic, no network, no Cloudflare account.
+      - run: node test/parser.test.mjs
+      - run: |
+          for f in src/*.js; do node --check "$f"; done
+          echo "syntax ok"
+
+  # The full HTTP suite (`npm run e2e`) needs a local workerd binary and open
+  # ports; run it locally before deploying rather than in CI.

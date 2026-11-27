@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="596" viewBox="0 0 1440 596" role="img" aria-label="Architecture: iOS notification to Cloudflare Worker to D1">
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c7d2e0"/></marker><marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f3a8a"/></marker></defs>
+<rect x="0" y="0" width="1440" height="596" rx="0" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="40" y="52" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a" text-anchor="start">How a bank notification becomes a ledger row</text>
+<text x="40" y="78" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6b84" text-anchor="start">iOS 27 notification automations → Cloudflare Worker → D1. No bank credentials, no account aggregator.</text>
+<rect x="40" y="120" width="236" height="176" rx="12" fill="#f8fafc" stroke="#c7d2e0" stroke-width="1.2"/>
+<text x="60" y="150" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a" text-anchor="start">1  Notification</text>
+<text x="60" y="172" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">Wallet · MariBank</text>
+<text x="60" y="189" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">DBS · UOB · YouTrip</text>
+<text x="60" y="220" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">Apple Pay taps and card alerts</text>
+<text x="60" y="237" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">arrive as push notifications.</text>
+<text x="60" y="254" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">The text is all the Shortcut can</text>
+<text x="60" y="271" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">read.</text>
+<rect x="320" y="120" width="250" height="176" rx="12" fill="#f8fafc" stroke="#c7d2e0" stroke-width="1.2"/>
+<text x="340" y="150" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#0f172a" text-anchor="start">2  iOS Shortcut</text>
+<text x="340" y="174" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">When I receive a notification</text>
+<text x="340" y="191" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">→ Get Contents of URL</text>
+<rect x="340" y="224" width="51" height="22" rx="6" fill="#eef2ff" stroke="#c7d5ff" stroke-width="1.2"/><text x="349" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="400" fill="#1f3a8a" text-anchor="start">token</text>
+<rect x="399" y="224" width="37.8" height="22" rx="6" fill="#eef2ff" stroke="#c7d5ff" stroke-width="1.2"/><text x="408" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="400" fill="#1f3a8a" text-anchor="start">app</text>
+<rect x="444.8" y="224" width="44.4" height="22" rx="6" fill="#eef2ff" stroke="#c7d5ff" stroke-width="1.2"/><text x="453.8" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="400" fill="#1f3a8a" text-anchor="start">text</text>
+<text x="340" y="270" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8b9ab0" text-anchor="start">Form body, POST. Nothing else</text>
+<text x="340" y="286" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8b9ab0" text-anchor="start">leaves the phone.</text>
+<path d="M 286 208 L 310 208" fill="none" stroke="#c7d2e0" stroke-width="1.6" marker-end="url(#arrow-ink)" stroke-linejoin="round"/>
+<path d="M 580 208 L 614 208" fill="none" stroke="#c7d2e0" stroke-width="1.6" marker-end="url(#arrow-ink)" stroke-linejoin="round"/>
+<text x="597" y="196" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8b9ab0" text-anchor="middle">HTTPS</text>
+<rect x="620" y="120" width="300" height="176" rx="12" fill="#eef2ff" stroke="#c7d5ff" stroke-width="1.2"/>
+<text x="642" y="150" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f3a8a" text-anchor="start">3  Cloudflare Worker</text>
+<text x="642" y="174" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#41528a" text-anchor="start">Parses the text, decides spend /</text>
+<text x="642" y="191" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#41528a" text-anchor="start">income / refund / cashback, rejects</text>
+<text x="642" y="208" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#41528a" text-anchor="start">OTPs and promos, then dedupes.</text>
+<text x="642" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="400" fill="#1f3a8a" text-anchor="start">parse  ▸  dedupe  ▸  merge</text>
+<text x="642" y="264" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7aa8" text-anchor="start">An unreachable amount is queued for</text>
+<text x="642" y="279" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6b7aa8" text-anchor="start">review instead of guessed.</text>
+<path d="M 930 208 L 966 208" fill="none" stroke="#c7d2e0" stroke-width="1.6" marker-end="url(#arrow-ink)" stroke-linejoin="round"/>
+<text x="948" y="196" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8b9ab0" text-anchor="middle">SQL</text>
+<rect x="972" y="120" width="246" height="176" rx="12" fill="#ecfdf5" stroke="#b7e4cd" stroke-width="1.2"/>
+<text x="992" y="150" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#047857" text-anchor="start">4  D1 (SQLite)</text>
+<text x="992" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#2f6b52" text-anchor="start">transactions</text>
+<text x="992" y="199" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#2f6b52" text-anchor="start">ignored</text>
+<text x="992" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#2f6b52" text-anchor="start">rules</text>
+<text x="992" y="241" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#2f6b52" text-anchor="start">otp_codes</text>
+<text x="992" y="268" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#4d7a66" text-anchor="start">Amounts are integer cents. A</text>
+<text x="992" y="283" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#4d7a66" text-anchor="start">unique index makes a</text>
+<text x="992" y="298" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#4d7a66" text-anchor="start">double-fire impossible.</text>
+<rect x="620" y="372" width="210" height="104" rx="12" fill="#fffbeb" stroke="#f2d9a8" stroke-width="1.2"/>
+<text x="640" y="400" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#b45309" text-anchor="start">Telegram Bot</text>
+<text x="640" y="422" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a6420" text-anchor="start">delivers the 6-digit</text>
+<text x="640" y="439" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a6420" text-anchor="start">code, hashed in D1</text>
+<rect x="880" y="372" width="246" height="104" rx="12" fill="#f8fafc" stroke="#c7d2e0" stroke-width="1.2"/>
+<text x="900" y="400" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start">You</text>
+<text x="900" y="422" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">dashboard · review queue</text>
+<text x="900" y="439" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6b84" text-anchor="start">rules · month totals</text>
+<path d="M 700 296 L 700 366" fill="none" stroke="#c7d2e0" stroke-width="1.6" marker-end="url(#arrow-ink)" stroke-linejoin="round"/>
+<text x="700" y="322" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8b9ab0" text-anchor="middle">send code</text>
+<path d="M 838 424 L 872 424" fill="none" stroke="#c7d2e0" stroke-width="1.6" marker-end="url(#arrow-ink)" stroke-linejoin="round"/>
+<text x="855" y="414" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#8b9ab0" text-anchor="middle">code</text>
+<path d="M 1000 476 L 1000 504 L 600 504 L 600 224 L 614 224" fill="none" stroke="#1f3a8a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-blue)" stroke-linejoin="round"/>
+<text x="800" y="496" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1f3a8a" text-anchor="middle">OTP login → 30-day session cookie</text>
+<text x="40" y="566" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8b9ab0" text-anchor="start">Only /log accepts the ingest token. The dashboard needs an OTP-issued cookie, and /log ignores cookies entirely.</text>
+</svg>
